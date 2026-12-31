@@ -18,6 +18,7 @@ package service
 
 import (
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/qingstor/qingstor-sdk-go/v4/request/errors"
@@ -764,7 +765,7 @@ func (v *RulesType) Validate() error {
 
 		deleteMarkerIsValid := false
 		for _, value := range deleteMarkerValidValues {
-			if value == deleteMarkerParameterValue {
+			if strings.EqualFold(value, deleteMarkerParameterValue) {
 				deleteMarkerIsValid = true
 			}
 		}
@@ -817,7 +818,7 @@ func (v *RulesType) Validate() error {
 
 		statusIsValid := false
 		for _, value := range statusValidValues {
-			if value == statusParameterValue {
+			if strings.EqualFold(value, statusParameterValue) {
 				statusIsValid = true
 			}
 		}
@@ -837,7 +838,7 @@ func (v *RulesType) Validate() error {
 
 		syncMarkerIsValid := false
 		for _, value := range syncMarkerValidValues {
-			if value == syncMarkerParameterValue {
+			if strings.EqualFold(value, syncMarkerParameterValue) {
 				syncMarkerIsValid = true
 			}
 		}

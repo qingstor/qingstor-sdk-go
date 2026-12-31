@@ -309,3 +309,26 @@ func TestTimeMap(t *testing.T) {
 		assert.Equal(t, in, out2, "Unexpected value at idx %d", idx)
 	}
 }
+
+func TestReplicationRuleStatus(t *testing.T) {
+	bucket, id := "example", "rule"
+	rule := RulesType{
+		Destination: &DestinationType{Bucket: &bucket},
+		Filters:     &FiltersType{},
+		ID:          &id,
+	}
+	assert.NoError(t, rule.Validate())
+	for _, field := range []**string{&rule.Status, &rule.DeleteMarker, &rule.SyncMarker} {
+		for _, status := range []string{"enabled", "Enabled", "DISABLED", "dIsAbLeD"} {
+			input := status
+			*field = &input
+			assert.NoError(t, rule.Validate(), status)
+			assert.Equal(t, status, **field)
+		}
+		for _, status := range []string{"", "paused", "enabled "} {
+			*field = &status
+			assert.Error(t, rule.Validate(), status)
+		}
+		*field = nil
+	}
+}
