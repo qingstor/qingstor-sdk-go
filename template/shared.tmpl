@@ -369,7 +369,11 @@
 
                         {{$parameterName}}IsValid := false
                         for _, value := range {{$parameterName}}ValidValues {
+                            {{if and (eq (camelCase $customizedType.ID) "Rules") (or (eq $parameterName "status") (eq $parameterName "deleteMarker") (eq $parameterName "syncMarker")) -}}
+                            if strings.EqualFold(value, {{$parameterName}}ParameterValue) {
+                            {{else -}}
                             if value == {{$parameterName}}ParameterValue {
+                            {{end -}}
                                 {{$parameterName}}IsValid = true
                             }
                         }
